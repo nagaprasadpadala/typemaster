@@ -1,0 +1,156 @@
+/* ==============================================
+   TypeMaster — Main Stylesheet
+   ============================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+/* ---------- CSS Variables ---------- */
+:root {
+  --bg:         #0d0f14;
+  --surface:    #161920;
+  --surface2:   #1e2230;
+  --border:     #2a2f3f;
+  --accent:     #4fffb0;
+  --accent2:    #ff6b6b;
+  --accent3:    #ffcc44;
+  --accent4:    #4fc3f7;
+  --text:       #e8eaf0;
+  --text-muted: #6b7080;
+  --beg:        #4fc3f7;
+  --int:        #a78bfa;
+  --adv:        #fb923c;
+  --font-mono:  'Space Mono', monospace;
+  --font-body:  'DM Sans', sans-serif;
+}
+
+/* ---------- Reset ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ---------- Screens ---------- */
+.screen { display: none; }
+.screen.active { display: flex; flex-direction: column; min-height: 100vh; }
+
+/* ---------- Progress Bar ---------- */
+.progress-bar-wrap {
+  height: 3px;
+  background: var(--border);
+  width: 100%;
+  position: fixed;
+  top: 0; left: 0;
+  z-index: 200;
+}
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent4));
+  transition: width 0.3s ease;
+}
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed;
+  bottom: 32px; left: 50%;
+  transform: translateX(-50%) translateY(80px);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 24px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--accent);
+  z-index: 300;
+  transition: transform 0.3s ease;
+  pointer-events: none;
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+
+/* ---------- Shared Header / Back Button ---------- */
+.screen-header {
+  display: flex; align-items: center; gap: 16px;
+  padding: 24px 48px;
+  border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(13,15,20,0.95);
+  backdrop-filter: blur(12px);
+}
+
+.back-btn {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  font-family: var(--font-body);
+  transition: all 0.2s;
+}
+.back-btn:hover { color: var(--text); border-color: var(--text-muted); }
+
+.screen-title {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 700;
+  flex: 1;
+}
+
+/* ---------- Shared Badges ---------- */
+.topic-type-badge {
+  font-size: 10px;
+  font-family: var(--font-mono);
+  padding: 3px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.badge-bl    { background: rgba(79,255,176,0.12);  color: var(--accent);  border: 1px solid rgba(79,255,176,0.2); }
+.badge-fl    { background: rgba(255,107,107,0.12); color: var(--accent2); border: 1px solid rgba(255,107,107,0.2); }
+.badge-game  { background: rgba(255,204,68,0.12);  color: var(--accent3); border: 1px solid rgba(255,204,68,0.2); }
+.badge-std   { background: rgba(79,195,247,0.12);  color: var(--accent4); border: 1px solid rgba(79,195,247,0.2); }
+.badge-video { background: rgba(167,139,250,0.12); color: #a78bfa;        border: 1px solid rgba(167,139,250,0.2); }
+.badge-assess{ background: rgba(251,146,60,0.12);  color: var(--adv);     border: 1px solid rgba(251,146,60,0.2); }
+
+/* ---------- Buttons ---------- */
+.btn-primary {
+  flex: 1;
+  background: var(--accent);
+  color: var(--bg);
+  border: none;
+  border-radius: 10px;
+  padding: 14px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-primary:hover { background: #6fffbf; transform: translateY(-1px); }
+
+.btn-secondary {
+  flex: 1;
+  background: var(--surface2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-secondary:hover { border-color: var(--text-muted); transform: translateY(-1px); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  .screen-header { padding: 16px 20px; }
+}

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TypeMaster — Offline Typing Curriculum</title>
+
+  <!-- CSS Modules -->
+  <link rel="stylesheet" href="css/styles.css"/>
+  <link rel="stylesheet" href="css/home.css"/>
+  <link rel="stylesheet" href="css/lessons.css"/>
+  <link rel="stylesheet" href="css/activity.css"/>
+</head>
+<body>
+
+<!-- ===== Global UI ===== -->
+<div class="progress-bar-wrap">
+  <div class="progress-bar-fill" id="progressBar" style="width:0%"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<!-- ===================================================
+     HOME SCREEN
+     =================================================== -->
+<div class="screen active" id="home">
+  <div class="home-bg"></div>
+  <div class="grid-bg"></div>
+
+  <div class="home-header">
+    <div class="logo">Type<span>Master</span></div>
+    <div class="home-stats">
+      <div class="stat">
+        <div class="stat-val">34</div>
+        <div class="stat-label">Lessons</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val">200+</div>
+        <div class="stat-label">Topics</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val">3</div>
+        <div class="stat-label">Levels</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="home-hero">
+    <div class="hero-tag">
+      <div class="hero-dot"></div>
+      Offline Typing Curriculum
+    </div>
+    <h1 class="hero-title">Master your<br/><span class="hl">keyboard</span>.</h1>
+    <p class="hero-sub">From your first keystrokes to advanced speed drills — a complete curriculum that works offline.</p>
+  </div>
+
+  <div class="levels-section">
+    <div class="levels-label">Choose your level</div>
+    <div class="level-cards">
+
+      <div class="level-card beginner" onclick="window.__nav.openLevel('Beginner')">
+        <div class="card-icon">⌨️</div>
+        <div class="card-title">Beginner</div>
+        <div class="card-desc">Learn every key from J, F & Space through Z and Enter. Build proper finger placement from scratch.</div>
+        <div class="card-meta">
+          <div class="meta-pill">15 lessons</div>
+          <div class="meta-pill">~120 topics</div>
+        </div>
+      </div>
+
+      <div class="level-card intermediate" onclick="window.__nav.openLevel('Intermediate')">
+        <div class="card-icon">🚀</div>
+        <div class="card-title">Intermediate</div>
+        <div class="card-desc">Master common words, shift keys, punctuation, and build sentence-level typing speed.</div>
+        <div class="card-meta">
+          <div class="meta-pill">12 lessons</div>
+          <div class="meta-pill">~85 topics</div>
+        </div>
+      </div>
+
+      <div class="level-card advanced" onclick="window.__nav.openLevel('Advanced')">
+        <div class="card-icon">⚡</div>
+        <div class="card-title">Advanced</div>
+        <div class="card-desc">Skill builders, numeric keypad, advanced symbols, accuracy drills and speed challenges.</div>
+        <div class="card-meta">
+          <div class="meta-pill">7 lessons</div>
+          <div class="meta-pill">~42 topics</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ===================================================
+     LESSONS SCREEN
+     =================================================== -->
+<div class="screen" id="lessons">
+  <div class="screen-header">
+    <button class="back-btn" onclick="window.__nav.goHome()">← Back</button>
+    <div class="screen-title" id="lessonsTitle"></div>
+  </div>
+  <div class="lessons-body" id="lessonsBody"></div>
+</div>
+
+<!-- ===================================================
+     TOPICS SCREEN
+     =================================================== -->
+<div class="screen" id="topics">
+  <div class="screen-header">
+    <button class="back-btn" onclick="window.__nav.goLessons()">← Back</button>
+    <div class="screen-title" id="topicsTitle"></div>
+  </div>
+  <div class="topics-body" id="topicsBody"></div>
+</div>
+
+<!-- ===================================================
+     ACTIVITY SCREEN
+     =================================================== -->
+<div class="screen" id="activity">
+  <div class="activity-header">
+    <button class="back-btn" onclick="window.__nav.goTopics()">← Back</button>
+    <div class="activity-info">
+      <div class="activity-lesson-name" id="activityLesson"></div>
+      <div class="activity-topic-name"  id="activityTopic"></div>
+    </div>
+    <div class="activity-badge-wrap">
+      <div id="activityBadge"></div>
+      <div class="live-stats">
+        <div class="live-stat">
+          <div class="live-val"   id="liveWpm">0</div>
+          <div class="live-label">WPM</div>
+        </div>
+        <div class="live-stat">
+          <div class="live-val"   id="liveAcc">100</div>
+          <div class="live-label">ACC%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="activity-body" id="activityBody"></div>
+</div>
+
+<!-- ===================================================
+     RESULT OVERLAY
+     =================================================== -->
+<div class="result-overlay" id="resultOverlay">
+  <div class="result-card">
+    <div class="result-icon"  id="resultIcon">🎉</div>
+    <div class="result-title" id="resultTitle">Nice work!</div>
+    <div class="result-sub"   id="resultSub">Activity complete</div>
+    <div class="result-stats">
+      <div class="result-stat">
+        <div class="result-stat-val"   id="reWpm">—</div>
+        <div class="result-stat-label">WPM</div>
+      </div>
+      <div class="result-stat">
+        <div class="result-stat-val"   id="reAcc">—</div>
+        <div class="result-stat-label">Accuracy</div>
+      </div>
+      <div class="result-stat">
+        <div class="result-stat-val"   id="reTime">—</div>
+        <div class="result-stat-label">Time</div>
+      </div>
+    </div>
+    <div class="result-btns">
+      <button class="btn-secondary" onclick="window.__act.retryActivity()">↺ Retry</button>
+      <button class="btn-primary"   onclick="window.__act.nextActivity()">Next →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== JS Modules ===== -->
+<script type="module" src="js/main.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,105 @@
+{
+    "AWSTemplateFormatVersion": "2010-09-09",
+    "Description": "AWS CloudFormation Sample Template IAM",
+    "Resources": {
+        "s3Policy": {
+            "Type": "AWS::IAM::Policy",
+            "Properties": {
+                "PolicyName": "S3Policy",
+                "Groups": [
+                    {"Ref": "S3Group"}
+                ],
+                "PolicyDocument": {
+                    "Version": "2012-10-17",
+                    "Statement": [
+                        {
+                            "Effect": "Allow",
+                            "Action": [
+                                "s3:ListBucket",
+                                "s3:GetObject"
+                            ],
+                            "Resource": "*"
+                        }
+                    ]
+                }
+            }
+        },
+        "Role1": {
+            "Type": "AWS::IAM::Role",
+            "Properties": {
+                "RoleName": "Role_01",
+                "AssumeRolePolicyDocument": {
+                    "Version": "2012-10-17",
+                    "Statement": [
+                        {
+                            "Effect": "Allow",
+                            "Principal": {
+                                "Service": [
+                                    "ec2.amazonaws.com"
+                                ]
+                            },
+                            "Action": [
+                                "sts:AssumeRole"
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        "EC2InstanceProfile": {
+            "Type": "AWS::IAM::InstanceProfile",
+            "Properties": {
+                "InstanceProfileName": "EC2InstanceProfile",
+                "Roles": [
+                    {"Ref": "Role1"}
+                ]
+            }
+        },
+        "IamGroup": {
+            "Type": "AWS::IAM::Group",
+            "Properties": {
+                "GroupName": "IGroup",
+                "ManagedPolicyArns": [
+                    "arn:aws:iam::aws:policy/IAMFullAccess"
+                ]
+            }
+        },
+        "S3Group": {
+            "Type": "AWS::IAM::Group",
+            "Properties": {
+                "GroupName": "SGroup"
+            }
+        },
+        "player1": {
+            "Type": "AWS::IAM::User",
+            "Properties": {
+                "UserName": "Player_01"
+            }
+        },
+        "player2": {
+            "Type": "AWS::IAM::User",
+            "Properties": {
+                "UserName": "Player_02"
+            }
+        },
+        "AddUserToGroup1":{
+            "Type": "AWS::IAM::UserToGroupAddition",
+            "Properties": {
+                "GroupName": "IGroup",
+                "Users": [
+                    {"Ref": "player1"},
+                    {"Ref": "player2"}
+                ]
+            }        
+        },
+         "AddUserToGroup2":{
+            "Type": "AWS::IAM::UserToGroupAddition",
+            "Properties": {
+                "GroupName": "SGroup",
+                "Users": [
+                    {"Ref": "player1"}
+                ]
+            } 
+        }
+    }
+}

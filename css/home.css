@@ -1,0 +1,202 @@
+/* ==============================================
+   TypeMaster — Home Screen Styles
+   ============================================== */
+
+#home {
+  background: var(--bg);
+  position: relative;
+  overflow: hidden;
+}
+
+.home-bg {
+  position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 20% 30%, rgba(79,255,176,0.06) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 60% at 80% 70%, rgba(79,195,247,0.05) 0%, transparent 70%);
+}
+
+.grid-bg {
+  position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 40px 40px;
+  opacity: 0.3;
+}
+
+/* Header */
+.home-header {
+  position: relative; z-index: 1;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 24px 48px;
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: -1px;
+}
+.logo span { color: var(--text-muted); }
+
+.home-stats { display: flex; gap: 32px; }
+.stat { text-align: center; }
+.stat-val {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--accent);
+}
+.stat-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Hero */
+.home-hero {
+  position: relative; z-index: 1;
+  padding: 80px 48px 48px;
+  max-width: 900px;
+}
+
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(79,255,176,0.08);
+  border: 1px solid rgba(79,255,176,0.2);
+  border-radius: 100px;
+  padding: 6px 14px;
+  font-size: 12px;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  margin-bottom: 24px;
+}
+
+.hero-dot {
+  width: 6px; height: 6px;
+  background: var(--accent);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%,100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: 0.5; transform: scale(0.8); }
+}
+
+.hero-title {
+  font-family: var(--font-mono);
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--text);
+  margin-bottom: 16px;
+}
+.hero-title .hl { color: var(--accent); }
+
+.hero-sub {
+  font-size: 18px;
+  color: var(--text-muted);
+  font-weight: 300;
+  max-width: 500px;
+  line-height: 1.6;
+}
+
+/* Level Cards */
+.levels-section {
+  position: relative; z-index: 1;
+  padding: 0 48px 60px;
+  flex: 1;
+}
+
+.levels-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 24px;
+}
+
+.level-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  max-width: 1100px;
+}
+
+.level-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.level-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  border-radius: 16px 16px 0 0;
+}
+.level-card.beginner::before     { background: var(--beg); }
+.level-card.intermediate::before { background: var(--int); }
+.level-card.advanced::before     { background: var(--adv); }
+
+.level-card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
+.level-card.beginner:hover     { border-color: var(--beg); box-shadow: 0 20px 40px rgba(79,195,247,0.1); }
+.level-card.intermediate:hover { border-color: var(--int); box-shadow: 0 20px 40px rgba(167,139,250,0.1); }
+.level-card.advanced:hover     { border-color: var(--adv); box-shadow: 0 20px 40px rgba(251,146,60,0.1); }
+
+.card-icon {
+  width: 48px; height: 48px;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+  margin-bottom: 18px;
+}
+.beginner .card-icon     { background: rgba(79,195,247,0.12); }
+.intermediate .card-icon { background: rgba(167,139,250,0.12); }
+.advanced .card-icon     { background: rgba(251,146,60,0.12); }
+
+.card-title {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.beginner .card-title     { color: var(--beg); }
+.intermediate .card-title { color: var(--int); }
+.advanced .card-title     { color: var(--adv); }
+
+.card-desc {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+.card-meta { display: flex; gap: 12px; }
+.meta-pill {
+  font-size: 11px;
+  font-family: var(--font-mono);
+  padding: 4px 10px;
+  border-radius: 100px;
+  background: var(--surface2);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+}
+
+@media (max-width: 768px) {
+  .home-header  { padding: 16px 20px; }
+  .home-hero    { padding: 40px 20px 24px; }
+  .levels-section { padding: 0 20px 40px; }
+  .level-cards  { grid-template-columns: 1fr; }
+}
